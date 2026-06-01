@@ -1,0 +1,95 @@
+<template>
+    
+    <!-- <template if:true={childrenFlag}>
+    <lightning-card title="Second LWC Component" icon-name="standard:avatar">
+        <div class="slds-m-horizontal_medium">
+        <lightning-progress-indicator current-step="2" type="path" variant="base">
+            <lightning-progress-step label="First Screen" value="1" onclick={handleFirstScreen}></lightning-progress-step>
+            <lightning-progress-step label="Second Screen" value="2" onclick={handleSecondScreen}></lightning-progress-step>
+        </lightning-progress-indicator>
+    </div>
+        <div class="slds-p-around_medium">
+        <lightning-badge label="Personal Details"></lightning-badge>
+        <lightning-layout multiple-rows>
+            <lightning-layout-item size="6" padding="around-small">
+                <lightning-input label="First Name" class="inputs" name="firstN" placeholder="Enter your First Name" value={parfirstName} onchange={handleChangeFirstName}></lightning-input></lightning-layout-item>
+            <lightning-layout-item size="6" padding="around-small">
+                <lightning-input label="Last Name" class="inputs" name="lastN" placeholder="Enter your Last Name" value={parlastName}></lightning-input></lightning-layout-item>        
+            <lightning-layout-item size="6" padding="around-small">
+                <lightning-input label="Email" placeholder="Enter your Email"></lightning-input></lightning-layout-item>
+            <lightning-layout-item size="6" padding="around-small">
+                <lightning-input label="Phone" placeholder="Enter your Phone"></lightning-input></lightning-layout-item>
+                <lightning-layout-item size="4" padding="around-small">
+                    <lightning-button label = "To Parent" variant="brand" icon-name="utility:back" onclick={handleClickPreviousButton}></lightning-button></lightning-layout-item>
+                    <lightning-layout-item size="4" padding="around-small">
+                <lightning-button label = "Add" variant="brand" icon-name="utility:add" onclick={handleClickAdd}></lightning-button></lightning-layout-item>
+                <lightning-layout-item size="4" padding="around-small">
+                    <lightning-button label = "Delete" variant="destructive" icon-name="utility:delete" onclick={handleClickDelete}></lightning-button></lightning-layout-item>
+                    <lightning-layout-item size="4" padding="around-small">
+                        <lightning-button label = "CLick"  icon-name="utility:back" onclick={handleClick}></lightning-button></lightning-layout-item>
+
+        </lightning-layout>
+        <div class="slds-p-around_medium">
+            <p>Sponsor : <strong>MWT Ltd</strong></p>
+            <p>Amount : <strong>₹5,00,000</strong></p>
+        </div>
+        >>> Hello World, I'm Asura from Planet-B
+        >>>   {parfirstName}    
+        </div>
+        <template if:true={p2pFlag}>
+            <c-second-lwc></c-second-lwc>
+            </template>
+    </lightning-card>
+</template> -->
+
+
+<div class="component">
+    <h1 class="header">Personal Details</h1>
+    <div class="inside">
+        <h1 class="subheader">First Name</h1>
+        <template if:true={showEditFirstName}>
+            <input class="input" type="text" placeholder="eg: John Doe" value={firstName} onchange={handleChangeFirstName}></input>
+            <lightning-icon icon-name="utility:send" size="small" class="icon" onclick={handleSaveFirstName}></lightning-icon>
+        </template>
+        <template if:false={showEditFirstName}>
+            <p class="name">{firstName}</p>
+            <lightning-icon icon-name="utility:edit" size="small" class="icon" onclick={handleEditFirstName}></lightning-icon>
+        </template>
+    </div>
+    <div class="inside">
+        <h1 class="subheader">Last Name</h1>
+        <template if:true={showEditLastName}>
+            <input class="input" type="text" placeholder="eg: John Doe" value={lastName} onchange={handleChangeLastName}></input>
+            <lightning-icon icon-name="utility:send" size="small" class="icon" onclick={handleSaveLastName}></lightning-icon>
+        </template>
+        <template if:false={showEditLastName}>
+            <p class="name">{lastName}</p>
+            <lightning-icon icon-name="utility:edit" size="small" class="icon" onclick={handleEditLastName}></lightning-icon>
+        </template>
+    </div>
+    <div class="inside">
+        <h1 class="subheader">Email</h1>
+        <template if:true={showEditEmail}>
+            <input class="input" type="email" placeholder="john@example.com" value={email} onchange={handleChangeEmail}></input>
+            <lightning-icon icon-name="utility:send" size="small" class="icon" onclick={handleSaveEmail}></lightning-icon>
+        </template>
+        <template if:false={showEditEmail}>
+            <p class="name">{email}</p>
+            <lightning-icon icon-name="utility:edit" size="small" class="icon" onclick={handleEditEmail}></lightning-icon>
+        </template>
+    </div>
+    <div class="inside">
+            <h1 class="subheader">Phone</h1>
+        <template if:true={showEditPhone}>
+            <input class="input" type="tel" placeholder="+91 9988776655" value={phone} onchange={handleChangePhone}></input>
+            <lightning-icon icon-name="utility:send" size="small" class="icon" onclick={handleSavePhone}></lightning-icon>
+        </template>
+        <template if:false={showEditPhone}>
+            <p class="name">{phone}</p>
+            <lightning-icon icon-name="utility:edit" size="small" class="icon" onclick={handleEditPhone}></lightning-icon>
+        </template>
+    </div>
+</div>
+
+    
+</template>
